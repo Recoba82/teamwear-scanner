@@ -296,7 +296,7 @@
   <section>
     <h2>Catalogo articoli <span class="count" id="catalogCount"></span></h2>
     <div class="limits" style="margin-bottom:12px">
-      Sei listini sono <strong>precaricati nell'app</strong> — niente da importare, restano anche se svuoti il catalogo qui sotto: <strong>Joma</strong> (36.703 articoli, EAN 2026), <strong>Top-Tex</strong> (taglie/colori con EAN), <strong>Kappa</strong> (database articoli con EAN), il tuo <strong>catalogo fornitore generico</strong> (export "Teamwear 25P"), ed <strong>Errea</strong> e <strong>Macron</strong> (dal tuo gestionale — ma senza codice a barre, quindi trovabili solo a mano, non a scansione). Il CSV che importi è un livello sopra a tutti questi, tuo e operativo: se un codice esiste anche lì, vince sempre il tuo import (è quello con la giacenza reale e il tuo prezzo di vendita).
+      Sette listini sono <strong>precaricati nell'app</strong> dal tuo gestionale — niente da importare, restano anche se svuoti il catalogo qui sotto: <strong>Joma</strong> e <strong>Top-Tex</strong> (con EAN, scansionabili), il tuo <strong>catalogo fornitore generico</strong> (export "Teamwear 25P", con EAN), e <strong>Errea</strong>, <strong>Macron</strong>, <strong>Kappa</strong> e <strong>Mizuno</strong> (senza codice a barre nei file che mi hai dato, trovabili solo a mano). Il CSV che importi è un livello sopra a tutti questi, tuo e operativo: se un codice esiste anche lì, vince sempre il tuo import (è quello con la giacenza reale e il tuo prezzo di vendita).
     </div>
     <label class="drop" id="dropZone">
       <div class="big">Importa il tuo catalogo da CSV</div>
@@ -320,11 +320,12 @@
       <summary>Cosa c'è (e cosa manca) in ogni listino precaricato</summary>
       <div class="body">
         <ul>
-          <li><strong>Joma</strong> — da <code>EAN_2026_CORRETTO.xlsx</code> (11/10/2026): codice, descrizione, taglia, colore, EAN e <strong>PVP</strong> (prezzo pubblico consigliato da Joma, non il tuo prezzo). Nessuna giacenza.</li>
-          <li><strong>Top-Tex</strong> — da <code>ARTICOLI_TOP_TEX_2026.xlsx</code> + <code>ARTICOLI_TOP_TEX_2026_TAGLIE_E_COLORI.xlsx</code> (14/10/2026): codice, descrizione, taglia, colore, EAN e "Listino 1" preso dal tuo gestionale. Nessuna giacenza (è uno snapshot statico).</li>
-          <li><strong>Kappa</strong> — da <code>DABASE_ARTICOLI_KAPPA_2025.xls</code> (14/10/2026): codice, descrizione, taglia, colore, EAN. <strong>Nessun prezzo</strong>: il file aveva due colonne numeriche ambigue (non so distinguere costo da listino) e ho preferito non inventare.</li>
+          <li><strong>Joma</strong> — da <code>ARTICOLI_JOMA_2027.xlsx</code> + <code>ARTICOLI_TAGLIA_E_COLORE_JOMA_2027.xlsx</code> (24/12/2026): codice, descrizione, taglia, colore, EAN (su circa l'82% delle varianti) e "Listino 1" dal tuo gestionale. Nessuna giacenza (snapshot statico).</li>
+          <li><strong>Top-Tex</strong> — da <code>ARTICOLI_TOP_TEX_2026.xlsx</code> + <code>ARTICOLI_TOP_TEX_2026_TAGLIE_E_COLORI.xlsx</code> (14/10/2026): codice, descrizione, taglia, colore, EAN e "Listino 1" dal tuo gestionale. Nessuna giacenza.</li>
           <li><strong>Catalogo fornitore Teamwear</strong> — da <code>CATALOGUE_EXPORT_032_013512_TEAMWEAR_25P.xlsx</code> (14/10/2026): codice, nome prodotto, taglia, colore, EAN, prezzo. <strong>Non so se quel prezzo sia un costo d'acquisto o un prezzo di vendita</strong> — verificalo prima di fidartene con un cliente.</li>
-          <li><strong>Errea</strong> e <strong>Macron</strong> — dal tuo export gestionale (14/10/2026): codice, descrizione, "Listino 1". <strong>Senza codice a barre</strong> nei file che mi hai dato: niente scansione, solo ricerca manuale del codice articolo. Nessuna variante taglia/colore indicizzata per lo stesso motivo (non serve a niente senza un EAN che la identifichi).</li>
+          <li><strong>Errea</strong> e <strong>Macron</strong> — dal tuo export gestionale (14/10/2026): codice, descrizione, "Listino 1". <strong>Senza codice a barre</strong>: niente scansione, solo ricerca manuale del codice articolo.</li>
+          <li><strong>Kappa</strong> — da <code>ARTICOLI_KAPPA_2027.xlsx</code> (24/12/2026, sostituisce il vecchio database 2025): codice, descrizione, "Listino 1" dal tuo gestionale. Questo file <strong>non aveva EAN</strong> (il vecchio sì, ma senza prezzo affidabile) — ora è l'opposto: prezzo sì, scansione no, solo ricerca manuale.</li>
+          <li><strong>Mizuno</strong> (calzature) — da <code>ARTICOLI_CALZATURE_MIZUNO_2027.xlsx</code> (24/12/2026), nuovo: 16 articoli, codice, descrizione, "Listino 1". <strong>Senza codice a barre</strong>: solo ricerca manuale.</li>
         </ul>
         <strong>In comune a tutti:</strong> sono snapshot statici presi il giorno in cui mi hai dato i file — se il fornitore cambia prezzo o articoli, qui restano quelli di allora finché non mi passi un file aggiornato da ricaricare nell'app. Nessuno di questi listini contiene la tua giacenza reale: quella arriva solo dal tuo catalogo importato via CSV.
       </div>
@@ -402,8 +403,9 @@
     { key: 'toptex',   file: 'data/toptex-catalog.json',   label: 'Top-Tex',  source: 'Listino Top-Tex precaricato' },
     { key: 'errea',    file: 'data/errea-catalog.json',    label: 'Errea',    source: 'Listino Errea precaricato' },
     { key: 'macron',   file: 'data/macron-catalog.json',   label: 'Macron',   source: 'Listino Macron precaricato' },
-    { key: 'kappa',    file: 'data/kappa-catalog.json',    label: 'Kappa',    source: 'Database Kappa precaricato' },
-    { key: 'teamwear', file: 'data/teamwear-catalog.json', label: 'Teamwear', source: 'Catalogo fornitore precaricato' }
+    { key: 'kappa',    file: 'data/kappa-catalog.json',    label: 'Kappa',    source: 'Listino Kappa precaricato' },
+    { key: 'teamwear', file: 'data/teamwear-catalog.json', label: 'Teamwear', source: 'Catalogo fornitore precaricato' },
+    { key: 'mizuno',   file: 'data/mizuno-catalog.json',   label: 'Mizuno',   source: 'Listino Mizuno precaricato' }
   ];
   var staticBrandRows = {};    // key -> numero righe caricate
   var staticBrandStatus = {};  // key -> idle | loading | ready | error
@@ -675,18 +677,23 @@
   var currentCode = null, currentRec = null, currentEntry = null;
 
   var PRICE_LABELS = {
-    joma: 'PVP listino Joma',
+    joma: 'Listino 1 (gestionale)',
     toptex: 'Listino 1 (gestionale)',
     errea: 'Listino 1 (gestionale)',
     macron: 'Listino 1 (gestionale)',
+    kappa: 'Listino 1 (gestionale)',
+    mizuno: 'Listino 1 (gestionale)',
     teamwear: 'Prezzo (listino fornitore)'
   };
+  var GESTIONALE_NOTE = 'Prezzo = campo "Listino 1" del tuo gestionale per questo articolo, cristallizzato nello snapshot che mi hai dato il 24/12/2026 — se lo hai cambiato dopo, qui non si aggiorna da solo. Nessuna giacenza: è uno snapshot statico, non il magazzino in tempo reale.';
+  var GESTIONALE_NOTE_NO_BARCODE = GESTIONALE_NOTE + ' Nessun codice a barre nel file che mi hai dato: questo articolo si trova solo cercando il codice articolo a mano, non scansionando.';
   var SOURCE_NOTES = {
-    joma: 'Prezzo = listino pubblico Joma, non il tuo prezzo di vendita. Nessuna giacenza: il listino fornitore non contiene la tua disponibilità.',
-    toptex: 'Prezzo = campo "Listino 1" del tuo gestionale per questo articolo, cristallizzato nello snapshot che mi hai dato il 14/10/2026 — se lo hai cambiato dopo, qui non si aggiorna da solo. Nessuna giacenza: è uno snapshot statico, non il magazzino in tempo reale.',
-    errea: 'Prezzo = campo "Listino 1" del tuo gestionale per questo articolo, cristallizzato nello snapshot che mi hai dato il 14/10/2026 — se lo hai cambiato dopo, qui non si aggiorna da solo. Nessuna giacenza, e nessun codice a barre nel file che mi hai dato: questo articolo si trova solo cercando il codice articolo a mano, non scansionando.',
-    macron: 'Prezzo = campo "Listino 1" del tuo gestionale per questo articolo, cristallizzato nello snapshot che mi hai dato il 14/10/2026 — se lo hai cambiato dopo, qui non si aggiorna da solo. Nessuna giacenza, e nessun codice a barre nel file che mi hai dato: questo articolo si trova solo cercando il codice articolo a mano, non scansionando.',
-    kappa: 'Nessun prezzo disponibile: il file Kappa non aveva un campo prezzo univoco su cui potessi fidarmi (valori ambigui tra costo e listino). Nessuna giacenza: è un database articoli, non il tuo magazzino.',
+    joma: GESTIONALE_NOTE,
+    toptex: GESTIONALE_NOTE,
+    errea: GESTIONALE_NOTE_NO_BARCODE,
+    macron: GESTIONALE_NOTE_NO_BARCODE,
+    kappa: GESTIONALE_NOTE_NO_BARCODE,
+    mizuno: GESTIONALE_NOTE_NO_BARCODE,
     teamwear: 'Prezzo preso così com\'è dal file del fornitore — non sono certo se sia un costo d\'acquisto o un prezzo di vendita: verificalo prima di usarlo con un cliente. Nessuna giacenza.'
   };
 
